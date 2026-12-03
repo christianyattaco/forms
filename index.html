@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- =========================================================
+     CSS
+     ========================================================= -->
+<style>
+  :root {
+    --fondo: #0a0a0b;
+    --tarjeta: #151518;
+    --tarjeta-2: #1d1d21;
+    --texto: #f5f5f2;
+    --suave: #8d8d93;
+    --borde: #2a2a30;
+    --volt: #d4ff00;          /* verde neón */
+    --naranja: #ff5a1f;       /* acento de energía */
+    --peligro: #ff4d4d;
+    --titulos: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+    --cuerpo: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--fondo); }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: var(--cuerpo); color: var(--texto); line-height: 1.5;
+    background:
+      repeating-linear-gradient(115deg, transparent 0 46px, rgba(255,255,255,.018) 46px 48px),
+      radial-gradient(1200px 500px at 85% -10%, rgba(212,255,0,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(255,90,31,.10), transparent 60%),
+      var(--fondo);
+    background-attachment: fixed;
+  }
+  .contenedor { max-width: 1080px; margin: 0 auto; padding: 28px 18px 120px; }
+
+  /* ---------- Cabecera ---------- */
+  .hero { position: relative; padding: 18px 0 30px; margin-bottom: 26px; border-bottom: 1px solid var(--borde); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--titulos); font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    font-size: .9rem; color: var(--volt);
+  }
+  .eyebrow .pulso {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--naranja);
+    box-shadow: 0 0 0 0 rgba(255,90,31,.7); animation: pulso 1.6s infinite;
+  }
+  @keyframes pulso { 70% { box-shadow: 0 0 0 10px rgba(255,90,31,0); } 100% { box-shadow: 0 0 0 0 rgba(255,90,31,0); } }
+  h1 {
+    font-family: var(--titulos); font-style: italic; font-weight: 900;
+    text-transform: uppercase; line-height: .9; letter-spacing: -.01em;
+    font-size: clamp(2.8rem, 9vw, 6rem); margin: 10px 0 14px;
+  }
+  h1 .marca { color: var(--volt); }
+  .pregunta { font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: #cfcfd4; margin: 0; max-width: 680px; }
+  .disciplinas { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .disciplinas span {
+    font-family: var(--titulos); font-weight: 800; font-style: italic; text-transform: uppercase;
+    font-size: .85rem; letter-spacing: .06em; padding: 4px 12px;
+    border: 1px solid var(--borde); transform: skewX(-12deg); color: var(--suave);
+  }
+  .disciplinas span:nth-child(1) { border-color: #2fb8ff55; color: #6fd0ff; }
+  .disciplinas span:nth-child(2) { border-color: #ff5a1f55; color: #ff8a5c; }
+  .disciplinas span:nth-child(3) { border-color: #d4ff0055; color: var(--volt); }
+
+  h2 {
+    font-family: var(--titulos); font-style: italic; font-weight: 800; text-transform: uppercase;
+    font-size: 1.6rem; letter-spacing: .02em; margin: 28px 0 14px;
+  }
+
+  /* ---------- Formularios ---------- */
+  label { display: block; font-family: var(--titulos); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; margin-bottom: 6px; color: #c9c9ce; }
+  .ayuda { font-family: var(--cuerpo); text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--suave); font-size: .8rem; }
+  input[type="text"], input[type="url"] {
+    width: 100%; padding: 12px 14px; font: inherit; color: var(--texto);
+    background: var(--tarjeta-2); border: 1px solid var(--borde); border-radius: 4px;
+  }
+  input[type="text"]:focus, input[type="url"]:focus { outline: none; border-color: var(--volt); box-shadow: 0 0 0 3px rgba(212,255,0,.15); }
+  .campo { margin-bottom: 18px; }
+
+  /* ---------- Botones ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; cursor: pointer;
+    font-family: var(--titulos); font-style: italic; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .05em; font-size: 1rem;
+    color: var(--texto); background: transparent; border: 1px solid #3a3a42; border-radius: 3px;
+    transition: transform .12s, background .15s, border-color .15s, color .15s;
+  }
+  .btn:hover { border-color: var(--texto); }
+  .btn:active { transform: scale(.97); }
+  .btn-primario { background: var(--volt); color: #0a0a0b; border-color: var(--volt); }
+  .btn-primario:hover { background: #e4ff4d; border-color: #e4ff4d; }
+  .btn-peligro { color: var(--peligro); border-color: #ff4d4d55; }
+  .btn-peligro:hover { border-color: var(--peligro); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+  .barra { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+
+  /* ---------- Paneles ---------- */
+  .panel { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 6px; padding: 22px; margin-bottom: 16px; }
+  .grid-opciones { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+
+  /* ---------- Editor ---------- */
+  .miniaturas { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; }
+  .mini { position: relative; width: 84px; height: 84px; }
+  .mini img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+  .mini button {
+    position: absolute; top: -7px; right: -7px; width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid var(--tarjeta); background: var(--peligro); color: #fff;
+    font-size: 14px; line-height: 19px; cursor: pointer; padding: 0;
+  }
+  .subir {
+    display: inline-flex !important; align-items: center; justify-content: center; text-align: center;
+    width: 84px; height: 84px; margin: 0; border: 2px dashed #3a3a42; border-radius: 3px;
+    color: var(--suave); font-size: .75rem; cursor: pointer; transition: border-color .15s, color .15s;
+  }
+  .subir:hover { border-color: var(--volt); color: var(--volt); }
+  .subir input { display: none; }
+  .fila-opcion { display: flex; gap: 10px; align-items: center; }
+  .fila-opcion .dorsal-mini {
+    flex: 0 0 auto; font-family: var(--titulos); font-weight: 900; font-style: italic; font-size: 1.4rem;
+    color: var(--volt); width: 40px;
+  }
+
+  /* ---------- Encuesta: tarjeta de opción ---------- */
+  .opcion {
+    position: relative; background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 6px;
+    overflow: hidden; cursor: pointer;
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s, box-shadow .2s;
+    animation: entrada .5s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes entrada { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .opcion:hover { transform: translateY(-4px); border-color: #45454e; }
+  .opcion.elegida { border-color: var(--volt); box-shadow: 0 0 0 1px var(--volt), 0 14px 40px -12px rgba(212,255,0,.45); transform: translateY(-4px); }
+  .opcion.elegida .carrusel::after { opacity: 1; }
+
+  /* Dorsal de carrera */
+  .dorsal {
+    position: absolute; top: 14px; left: 14px; z-index: 3;
+    background: #fff; color: #0a0a0b; padding: 4px 14px 2px; border-radius: 3px;
+    font-family: var(--titulos); font-weight: 900; font-size: 1.7rem; line-height: 1;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  }
+  .dorsal::before, .dorsal::after {
+    content: ""; position: absolute; top: 4px; width: 4px; height: 4px; border-radius: 50%; background: #bbb;
+  }
+  .dorsal::before { left: 4px; } .dorsal::after { right: 4px; }
+  .opcion.elegida .dorsal { background: var(--volt); }
+
+  .opcion-pie {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 18px; margin: 0; cursor: pointer;
+  }
+  .opcion-pie input { position: absolute; opacity: 0; pointer-events: none; }
+  .opcion:has(input:focus-visible) { outline: 3px solid var(--volt); outline-offset: 3px; }
+  .opcion-nombre {
+    font-family: var(--titulos); font-style: italic; font-weight: 800; text-transform: uppercase;
+    font-size: 1.45rem; letter-spacing: .01em; line-height: 1.05; color: var(--texto);
+  }
+  .opcion-fotos { font-family: var(--cuerpo); font-size: .78rem; color: var(--suave); text-transform: none; letter-spacing: 0; font-style: normal; font-weight: 500; }
+  .chip {
+    flex: 0 0 auto; padding: 7px 14px; border: 1px solid #3a3a42; border-radius: 999px;
+    font-family: var(--titulos); font-weight: 800; font-style: italic; letter-spacing: .06em; font-size: .9rem;
+    color: var(--suave); transition: all .15s;
+  }
+  .opcion:hover .chip { color: var(--texto); border-color: var(--texto); }
+  .opcion.elegida .chip { background: var(--volt); border-color: var(--volt); color: #0a0a0b; }
+
+  /* ---------- Carrusel ---------- */
+  .carrusel { position: relative; background: #0f0f11; }
+  .carrusel::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s;
+    background: linear-gradient(to top, rgba(212,255,0,.18), transparent 45%);
+  }
+  .pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .pista::-webkit-scrollbar { display: none; }
+  .pista img { flex: 0 0 100%; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: start; display: block; user-select: none; }
+  .barras {
+    position: absolute; top: 8px; left: 12px; right: 12px; z-index: 2;
+    display: flex; gap: 4px;
+  }
+  .barras span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); transition: background .2s; }
+  .barras span.activo { background: var(--volt); }
+  .tiene-barras .dorsal { top: 22px; }
+  .flecha {
+    position: absolute; top: 50%; z-index: 2; transform: translateY(-50%) skewX(-10deg);
+    width: 40px; height: 40px; border: none; border-radius: 3px;
+    background: rgba(10,10,11,.75); color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+    backdrop-filter: blur(4px); transition: background .15s, color .15s;
+  }
+  .flecha:hover { background: var(--volt); color: #0a0a0b; }
+  .flecha.izq { left: 10px; } .flecha.der { right: 10px; }
+  .contador {
+    position: absolute; bottom: 10px; right: 12px; z-index: 2;
+    font-family: var(--titulos); font-weight: 800; font-style: italic; font-size: .85rem; letter-spacing: .08em;
+    background: rgba(10,10,11,.75); padding: 2px 8px; border-radius: 2px;
+  }
+  .sin-fotos { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; color: var(--suave); font-family: var(--titulos); text-transform: uppercase; letter-spacing: .1em; }
+
+  /* ---------- Botón enviar fijo ---------- */
+  .zona-enviar {
+    position: sticky; bottom: 0; z-index: 10; margin-top: 28px; padding: 16px 0 18px;
+    background: linear-gradient(to top, var(--fondo) 65%, transparent);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .zona-enviar .btn-primario { font-size: 1.3rem; padding: 16px 34px; transform: skewX(-10deg); }
+  .zona-enviar .btn-primario > span { display: inline-block; transform: skewX(10deg); }
+  .zona-enviar .estado { color: var(--suave); font-size: .95rem; }
+  .zona-enviar .estado b { color: var(--volt); font-family: var(--titulos); font-style: italic; text-transform: uppercase; font-size: 1.1rem; }
+
+  /* ---------- Avisos ---------- */
+  .aviso { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border: 1px solid #ffb02055; background: rgba(255,176,32,.08); color: #ffcf75; border-radius: 4px; padding: 10px 14px; margin-bottom: 10px; }
+
+  /* ---------- Meta / gracias ---------- */
+  .meta { text-align: center; padding: 0 20px 48px; overflow: hidden; }
+  .cuadros {
+    height: 26px; margin: 0 -22px 40px;
+    background: conic-gradient(#fff 25%, #0a0a0b 0 50%, #fff 0 75%, #0a0a0b 0) 0 0 / 26px 26px;
+  }
+  .meta h2 { font-size: clamp(3rem, 10vw, 5.5rem); line-height: .9; margin: 0 0 12px; color: var(--volt); font-weight: 900; }
+  .meta p { color: #cfcfd4; font-size: 1.1rem; margin: 0; }
+  .meta p b { font-family: var(--titulos); font-style: italic; text-transform: uppercase; color: var(--texto); font-size: 1.4rem; }
+
+  @media (max-width: 560px) {
+    .zona-enviar .btn-primario { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+
+<body>
+<!-- =========================================================
+     HTML
+     ========================================================= -->
+<div class="contenedor" id="app"></div>
+
+<!-- Aquí se guardan la encuesta y las fotos al exportar. No lo borres. -->
+<script type="application/json" id="datos-encuesta">null</script>
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Configuración ---------- */
+  const TAM_MAX_FOTO = 1200;      // px del lado más largo (reduce el peso del HTML)
+  const CALIDAD_JPEG = 0.82;
+  const CLAVE_BORRADOR = "encuesta-sport-borrador";
+
+  const app = document.getElementById("app");
+  const nodoDatos = document.getElementById("datos-encuesta");
+
+  /* ---------- Estado ---------- */
+  let datosIncrustados = null;
+  try { datosIncrustados = JSON.parse(nodoDatos.textContent); } catch (e) {}
+
+  const esArchivoExportado = !!datosIncrustados;
+  const quiereEditar = location.hash === "#editar";
+
+  function estadoInicial() {
+    return {
+      etiqueta: "Votación abierta",
+      titulo: "Elige tu equipación",
+      pregunta: "Desliza las fotos de cada opción y vota por tu favorita.",
+      disciplinas: "Nadar, Pedalear, Correr",
+      endpoint: "",
+      opciones: [nuevaOpcion("Opción A"), nuevaOpcion("Opción B")]
+    };
+  }
+
+  let estado = Object.assign(estadoInicial(), datosIncrustados || cargarBorrador() || {});
+
+  /* ---------- Utilidades ---------- */
+  function nuevaOpcion(nombre) {
+    return { id: Math.random().toString(36).slice(2, 10), nombre: nombre || "", fotos: [] };
+  }
+
+  function el(tag, attrs, hijos) {
+    const n = document.createElement(tag);
+    for (const k in (attrs || {})) {
+      const v = attrs[k];
+      if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else if (k === "text") n.textContent = v;
+      else if (k === "style") n.style.cssText = v;
+      else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+    }
+    (hijos || []).forEach(h => h != null && h !== false && n.append(h));
+    return n;
+  }
+
+  const dos = n => String(n).padStart(2, "0");
+
+  function cargarBorrador() {
+    try { return JSON.parse(localStorage.getItem(CLAVE_BORRADOR)); } catch (e) { return null; }
+  }
+
+  let temporizador;
+  function guardarBorrador() {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => {
+      try { localStorage.setItem(CLAVE_BORRADOR, JSON.stringify(estado)); } catch (e) {}
+    }, 400);
+  }
+
+  function comprimirFoto(archivo) {
+    return new Promise((resolver, rechazar) => {
+      const url = URL.createObjectURL(archivo);
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, TAM_MAX_FOTO / Math.max(img.width, img.height));
+        const w = Math.round(img.width * k), h = Math.round(img.height * k);
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        resolver(c.toDataURL("image/jpeg", CALIDAD_JPEG));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rechazar(new Error("No se pudo leer " + archivo.name)); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- Cabecera deportiva ---------- */
+  function cabecera() {
+    const palabras = (estado.titulo || "").trim().split(/\s+/);
+    const ultima = palabras.length > 1 ? palabras.pop() : null;
+    const h1 = el("h1", {}, [palabras.join(" ") + (ultima ? " " : ""), ultima ? el("span", { class: "marca", text: ultima }) : null]);
+
+    const disc = (estado.disciplinas || "").split(",").map(s => s.trim()).filter(Boolean);
+
+    return el("header", { class: "hero" }, [
+      estado.etiqueta ? el("div", { class: "eyebrow" }, [el("span", { class: "pulso" }), estado.etiqueta]) : null,
+      h1,
+      estado.pregunta ? el("p", { class: "pregunta", text: estado.pregunta }) : null,
+      disc.length ? el("div", { class: "disciplinas" }, disc.map(d => el("span", { text: d }))) : null
+    ]);
+  }
+
+  /* =========================================================
+     CARRUSEL
+     ========================================================= */
+  function crearCarrusel(fotos) {
+    if (!fotos.length) return el("div", { class: "carrusel" }, [el("div", { class: "sin-fotos", text: "Sin fotos" })]);
+
+    const pista = el("div", { class: "pista" },
+      fotos.map((src, i) => el("img", { src, alt: "Foto " + (i + 1), loading: "lazy", draggable: "false" })));
+    const caja = el("div", { class: "carrusel" }, [pista]);
+
+    if (fotos.length > 1) {
+      const barras = el("div", { class: "barras" }, fotos.map((_, i) => el("span", { class: i === 0 ? "activo" : "" })));
+      const contador = el("div", { class: "contador", text: "01 / " + dos(fotos.length) });
+      const mover = d => pista.scrollBy({ left: d * pista.clientWidth });
+      caja.classList.add("tiene-barras");
+      caja.append(
+        barras,
+        el("button", { class: "flecha izq", type: "button", "aria-label": "Anterior", text: "‹",
+          onclick: e => { e.preventDefault(); e.stopPropagation(); mover(-1); } }),
+        el("button", { class: "flecha der", type: "button", "aria-label": "Siguiente", text: "›",
+          onclick: e => { e.preventDefault(); e.stopPropagation(); mover(1); } }),
+        contador
+      );
+      pista.addEventListener("scroll", () => {
+        const i = Math.round(pista.scrollLeft / pista.clientWidth);
+        [...barras.children].forEach((b, j) => b.classList.toggle("activo", j <= i));
+        contador.textContent = dos(i + 1) + " / " + dos(fotos.length);
+      }, { passive: true });
+    }
+    return caja;
+  }
+
+  /* =========================================================
+     EDITOR
+     ========================================================= */
+  function pintarEditor() {
+    app.innerHTML = "";
+    document.title = "Editor · " + (estado.titulo || "Encuesta");
+
+    app.append(el("header", { class: "hero" }, [
+      el("div", { class: "eyebrow" }, [el("span", { class: "pulso" }), "Modo editor"]),
+      el("h1", {}, ["Crea tu ", el("span", { class: "marca", text: "encuesta" })]),
+      el("p", { class: "pregunta", text: "Añade opciones, sube varias fotos a cada una y descarga todo en un único HTML." })
+    ]));
+
+    app.append(el("div", { class: "panel" }, [
+      campoTexto("Etiqueta superior", "etiqueta", "text", "Texto pequeño en verde sobre el título."),
+      campoTexto("Título", "titulo", "text", "La última palabra sale resaltada en verde."),
+      campoTexto("Pregunta", "pregunta"),
+      campoTexto("Etiquetas", "disciplinas", "text", "Separadas por comas. Déjalo vacío si no las quieres."),
+      campoTexto("URL para recibir votos", "endpoint", "url",
+        "Opcional. Por ejemplo un formulario de Formspree. Si lo dejas vacío, los votos no se envían a ningún sitio.")
+    ]));
+
+    const grid = el("div", { class: "grid-opciones" });
+    estado.opciones.forEach((op, idx) => grid.append(tarjetaEditor(op, idx)));
+    app.append(el("h2", { text: "Opciones" }), grid);
+
+    app.append(el("div", { class: "barra" }, [
+      el("button", { class: "btn", type: "button", text: "+ Añadir opción",
+        onclick: () => { estado.opciones.push(nuevaOpcion("Opción " + String.fromCharCode(65 + estado.opciones.length))); guardarBorrador(); pintarEditor(); } }),
+      el("button", { class: "btn", type: "button", text: "Vista previa",
+        onclick: () => { pintarEncuesta(true); window.scrollTo(0, 0); } }),
+      el("button", { class: "btn btn-primario", type: "button", text: "Descargar encuesta (.html)",
+        onclick: exportarHTML }),
+      el("button", { class: "btn btn-peligro", type: "button", text: "Empezar de cero",
+        onclick: () => {
+          if (!confirm("¿Borrar todas las opciones y fotos?")) return;
+          estado = estadoInicial(); guardarBorrador(); pintarEditor();
+        } })
+    ]));
+  }
+
+  function campoTexto(etiqueta, clave, tipo, ayuda) {
+    return el("div", { class: "campo" }, [
+      el("label", {}, [etiqueta, ayuda ? el("div", { class: "ayuda", text: ayuda }) : null]),
+      el("input", { type: tipo || "text", value: estado[clave] || "",
+        oninput: e => { estado[clave] = e.target.value; guardarBorrador(); } })
+    ]);
+  }
+
+  function tarjetaEditor(op, idx) {
+    const miniaturas = el("div", { class: "miniaturas" });
+
+    op.fotos.forEach((src, i) => {
+      miniaturas.append(el("div", { class: "mini" }, [
+        el("img", { src, alt: "" }),
+        el("button", { type: "button", title: "Quitar foto", text: "×",
+          onclick: () => { op.fotos.splice(i, 1); guardarBorrador(); pintarEditor(); } })
+      ]));
+    });
+
+    const entrada = el("input", { type: "file", accept: "image/*", multiple: true,
+      onchange: async e => {
+        const archivos = [...e.target.files];
+        if (!archivos.length) return;
+        etiquetaSubir.firstChild.textContent = "Cargando…";
+        for (const f of archivos) {
+          try { op.fotos.push(await comprimirFoto(f)); }
+          catch (err) { alert(err.message); }
+        }
+        guardarBorrador(); pintarEditor();
+      } });
+    const etiquetaSubir = el("label", { class: "subir" }, ["+ Subir fotos", entrada]);
+    miniaturas.append(etiquetaSubir);
+
+    return el("div", { class: "panel" }, [
+      el("div", { class: "fila-opcion" }, [
+        el("span", { class: "dorsal-mini", text: dos(idx + 1) }),
+        el("input", { type: "text", value: op.nombre, placeholder: "Nombre de la opción",
+          oninput: e => { op.nombre = e.target.value; guardarBorrador(); } }),
+        el("button", { class: "btn btn-peligro", type: "button", title: "Eliminar opción", text: "✕",
+          onclick: () => {
+            if (op.fotos.length && !confirm("¿Eliminar \"" + (op.nombre || "esta opción") + "\" y sus fotos?")) return;
+            estado.opciones.splice(idx, 1); guardarBorrador(); pintarEditor();
+          } })
+      ]),
+      miniaturas,
+      el("div", { class: "ayuda", text: op.fotos.length + " foto(s) · se verán en carrusel en este orden" })
+    ]);
+  }
+
+  /* =========================================================
+     EXPORTAR: todo (HTML + CSS + JS + fotos) en un único archivo
+     ========================================================= */
+  function exportarHTML() {
+    if (!estado.opciones.length) { alert("Añade al menos una opción."); return; }
+
+    const copia = document.documentElement.cloneNode(true);
+    copia.querySelector("#app").innerHTML = "";
+    copia.querySelector("title").textContent = estado.titulo || "Encuesta";
+    copia.querySelector("#datos-encuesta").textContent =
+      JSON.stringify(estado).replace(/</g, "\\u003c");
+
+    const html = "<!DOCTYPE html>\n" + copia.outerHTML;
+    const blob = new Blob([html], { type: "text/html" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: "index.html" });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+
+    const mb = (blob.size / 1024 / 1024).toFixed(1);
+    alert("Encuesta descargada (" + mb + " MB). Sube ese index.html a tu repositorio.");
+  }
+
+  /* =========================================================
+     ENCUESTA (lo que ve quien vota)
+     ========================================================= */
+  function pintarEncuesta(esVistaPrevia) {
+    app.innerHTML = "";
+    document.title = estado.titulo || "Encuesta";
+    const claveVoto = "voto-" + (estado.titulo || "encuesta");
+
+    if (esVistaPrevia) {
+      app.append(el("div", { class: "aviso" }, [
+        el("span", { text: "Vista previa: los votos no se envían." }),
+        el("button", { class: "btn", type: "button", text: "← Volver al editor", onclick: pintarEditor })
+      ]));
+    }
+
+    app.append(cabecera());
+
+    let votoPrevio = null;
+    try { votoPrevio = localStorage.getItem(claveVoto); } catch (e) {}
+    if (votoPrevio && !esVistaPrevia) { pintarGracias(votoPrevio); return; }
+
+    let elegida = null;
+    const grid = el("div", { class: "grid-opciones" });
+    const textoBoton = el("span", { text: "Enviar voto →" });
+    const boton = el("button", { class: "btn btn-primario", type: "button", disabled: true }, [textoBoton]);
+    const estadoTxt = el("div", { class: "estado", text: "Elige una opción para votar" });
+
+    estado.opciones.forEach((op, i) => {
+      const radio = el("input", { type: "radio", name: "opcion", value: op.id, "aria-label": op.nombre });
+      const chip = el("span", { class: "chip", text: "ELEGIR" });
+      const tarjeta = el("div", { class: "opcion", style: "animation-delay:" + (i * 70) + "ms",
+        onclick: e => {
+          if (e.target.closest(".flecha") || radio.checked) return;
+          radio.checked = true;
+          radio.dispatchEvent(new Event("change"));
+        } }, [
+        el("div", { class: "dorsal", text: dos(i + 1) }),
+        crearCarrusel(op.fotos),
+        el("div", { class: "opcion-pie" }, [
+          radio,
+          el("div", {}, [
+            el("div", { class: "opcion-nombre", text: op.nombre || "Sin nombre" }),
+            el("div", { class: "opcion-fotos", text: op.fotos.length + (op.fotos.length === 1 ? " foto" : " fotos") })
+          ]),
+          chip
+        ])
+      ]);
+      if (op.fotos.length > 1) tarjeta.classList.add("tiene-barras");
+
+      radio.addEventListener("change", () => {
+        elegida = op;
+        grid.querySelectorAll(".opcion").forEach(t => {
+          t.classList.remove("elegida");
+          t.querySelector(".chip").textContent = "ELEGIR";
+        });
+        tarjeta.classList.add("elegida");
+        chip.textContent = "✓ ELEGIDA";
+        boton.disabled = false;
+        estadoTxt.innerHTML = "";
+        estadoTxt.append("Tu elección: ", el("b", { text: op.nombre || "Sin nombre" }));
+      });
+      grid.append(tarjeta);
+    });
+
+    boton.addEventListener("click", async () => {
+      if (!elegida) return;
+      if (esVistaPrevia) { pintarGracias(elegida.nombre, true); return; }
+
+      boton.disabled = true; textoBoton.textContent = "Enviando…";
+      if (estado.endpoint) {
+        try {
+          const r = await fetch(estado.endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ encuesta: estado.titulo, opcion: elegida.nombre, fecha: new Date().toISOString() })
+          });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+        } catch (err) {
+          alert("No se pudo enviar el voto. Inténtalo de nuevo.");
+          boton.disabled = false; textoBoton.textContent = "Enviar voto →";
+          return;
+        }
+      }
+      try { localStorage.setItem(claveVoto, elegida.nombre); } catch (e) {}
+      pintarGracias(elegida.nombre);
+    });
+
+    app.append(grid, el("div", { class: "zona-enviar" }, [boton, estadoTxt]));
+  }
+
+  function pintarGracias(nombre, esVistaPrevia) {
+    app.innerHTML = "";
+    if (esVistaPrevia) {
+      app.append(el("div", { class: "aviso" }, [
+        el("span", { text: "Vista previa: así se ve después de votar." }),
+        el("button", { class: "btn", type: "button", text: "← Volver al editor", onclick: pintarEditor })
+      ]));
+    }
+    app.append(el("div", { class: "panel meta" }, [
+      el("div", { class: "cuadros" }),
+      el("h2", { text: "¡Meta!" }),
+      el("p", {}, ["Voto registrado: ", el("b", { text: nombre || "" })]),
+      el("p", { style: "margin-top:8px;color:var(--suave)", text: "Gracias por participar." })
+    ]));
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Arranque ---------- */
+  if (esArchivoExportado && !quiereEditar) pintarEncuesta(false);
+  else pintarEditor();
+})();
+</script>
+</body>
+</html>
