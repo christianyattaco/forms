@@ -16,5 +16,5 @@ export const firebaseConfig = {
 // Correo(s) con acceso al panel de administrador.
 // ⚠️ Pon aquí TU correo y el mismo en firestore.rules.
 export const ADMIN_EMAILS = [
-  "tu-correo@ejemplo.com"
+  "gnunez@mibsac.com"
 ];
